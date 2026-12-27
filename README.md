@@ -1,16 +1,6 @@
 # Personal website
 
-Plain HTML and CSS. No build step, no JavaScript, no external dependencies.
-
-## Put it online with GitHub Pages
-
-1. Create a public repository named `YOUR-USERNAME.github.io` (use your own GitHub username).
-2. Upload everything in this folder to the top level of the repository, so that `index.html` is not inside another folder.
-3. In the repository, open **Settings > Pages**. Under **Build and deployment**, choose **Deploy from a branch**, then branch `main` and folder `/ (root)`, and save.
-4. After a minute or two the site is at `https://YOUR-USERNAME.github.io`.
-
-Any other repository name also works; the address is then `https://YOUR-USERNAME.github.io/REPOSITORY-NAME/`.
-
+Plain HTML and CSS. 
 ## Files
 
 | File | What it holds |
