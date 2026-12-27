@@ -1,0 +1,115 @@
+/* ---------- Fonts (self-hosted, SIL Open Font License) ---------- */
+@font-face {
+  font-family: "Source Serif 4"; font-style: normal; font-weight: 200 900; font-display: swap;
+  src: url("../fonts/source-serif-4-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Source Serif 4"; font-style: italic; font-weight: 200 900; font-display: swap;
+  src: url("../fonts/source-serif-4-latin-italic.woff2") format("woff2");
+}
+/* Extra letters such as Š; the browser downloads this only when a page needs it */
+@font-face {
+  font-family: "Source Serif 4"; font-style: normal; font-weight: 200 900; font-display: swap;
+  src: url("../fonts/source-serif-4-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-024F, U+1E00-1EFF;
+}
+@font-face {
+  font-family: "IBM Plex Sans"; font-style: normal; font-weight: 500; font-display: swap;
+  src: url("../fonts/ibm-plex-sans-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Sans"; font-style: normal; font-weight: 600; font-display: swap;
+  src: url("../fonts/ibm-plex-sans-600.woff2") format("woff2");
+}
+
+/* ---------- Colours: change these to re-theme the whole site ---------- */
+:root {
+  --accent: #ff6c0c;      /* squares and bullets */
+  --link: #b84a00;        /* link text */
+  --text: #1d1d1b;
+  --muted: #66645e;       /* dates, journal references, subtitle */
+  --rule: #dedcd0;        /* double lines between sections */
+  --background: #ffffff;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---------- Page ---------- */
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  max-width: 788px;
+  margin: 0 auto;
+  padding: 48px 24px 64px;
+  background: var(--background);
+  color: var(--text);
+  font: 400 17px/1.65 var(--serif);
+}
+
+a { color: var(--link); text-decoration: underline; text-decoration-color: #e3b08f; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { text-decoration-color: currentColor; }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ---------- Header ---------- */
+header { display: flex; justify-content: space-between; gap: 40px; padding-bottom: 56px; }
+.portrait { order: 2; flex: none; align-self: flex-start; width: 156px; height: auto; border: 1px solid var(--rule); }
+.affiliation {
+  margin: 0 0 8px;
+  font: 500 12.5px/1.6 var(--sans);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.affiliation a { color: var(--muted); text-decoration: none; }
+.affiliation a:hover { color: var(--link); }
+h1 { margin: 0; font-size: 42px; font-weight: 600; line-height: 1.15; letter-spacing: -.01em; }
+.position { margin: 12px 0 0; color: var(--muted); font-size: 19px; font-style: italic; line-height: 1.4; }
+nav { margin-top: 26px; font: 500 14.5px/1.9 var(--sans); }
+nav a { text-decoration: none; }
+nav a:hover, nav a[aria-current] { text-decoration: underline; }
+nav a + a::before { content: "·"; display: inline-block; padding: 0 11px; color: #a5a298; text-decoration: none; }
+
+/* ---------- Sections ---------- */
+section { padding: 28px 0 44px; border-top: 4px double var(--rule); }
+h2 {
+  margin: 0 0 18px;
+  font: 600 14px/1.5 var(--sans);
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+h2::before { content: ""; display: inline-block; width: 7px; height: 8px; margin-right: 9px; background: var(--accent); }
+h3 { margin: 32px 0 10px; font-size: 18px; font-weight: 600; line-height: 1.4; }
+p { margin: 0 0 16px; }
+ul, ol { margin: 0; padding-left: 21px; }
+li { margin: 0 0 5px; padding-left: 0; }
+li::marker { color: var(--accent); }
+address { font-style: normal; }
+.when { color: var(--muted); font-size: 15.5px; }
+
+/* Papers, talks and posters: title on the first line, details below */
+.entries li { margin-bottom: 14px; }
+.entries .detail { display: block; line-height: 1.5; }
+
+/* ---------- Citation table ---------- */
+table { border-collapse: collapse; margin: 0 0 12px; font-variant-numeric: tabular-nums; }
+th, td { padding: 5px 0 5px 40px; border-bottom: 1px solid var(--rule); text-align: right; }
+th:first-child { padding-left: 0; text-align: left; font-weight: 400; }
+thead th { font: 500 13px/1.6 var(--sans); color: var(--muted); }
+
+/* ---------- Footer ---------- */
+footer { padding-top: 32px; border-top: 4px double var(--rule); }
+footer img { display: block; width: 300px; max-width: 100%; height: auto; }
+
+/* ---------- Phones ---------- */
+@media (max-width: 600px) {
+  body { padding: 28px 18px 48px; }
+  header { flex-direction: column; gap: 22px; padding-bottom: 36px; }
+  .portrait { order: 0; width: 124px; }
+  h1 { font-size: 34px; }
+  th, td { padding-left: 22px; }
+}
+
+@media print {
+  body { max-width: none; padding: 0; font-size: 11pt; }
+  nav, footer { display: none; }
+  li { break-inside: avoid; }
+}
